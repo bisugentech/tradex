@@ -1,11 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function StocksLayout({ children }) {
   const [marketData, setMarketData] = useState([]);
 
-  // For demo, using mock data. Replace with API call.
   useEffect(() => {
     const data = [
       { name: "NIFTY", value: 25285.35, change: 103.55, percent: 0.41 },
@@ -15,9 +15,7 @@ export default function StocksLayout({ children }) {
     ];
     setMarketData(data);
 
-    // Optional: update every 5 seconds for demo
     const interval = setInterval(() => {
-      // Here you can fetch new API data
       setMarketData((prev) =>
         prev.map((item) => ({
           ...item,
@@ -31,41 +29,58 @@ export default function StocksLayout({ children }) {
     return () => clearInterval(interval);
   }, []);
 
+  const tabs = [
+    { name: "Explore", href: "/dashboard/stocks/explore" },
+    { name: "Holdings", href: "/dashboard/stocks/holdings" },
+    { name: "Positions", href: "/dashboard/stocks/positions" },
+    { name: "Orders", href: "/dashboard/stocks/orders" },
+    { name: "Watchlist", href: "/dashboard/stocks/watchlist" },
+  ];
+
   return (
-    <div>
-      {/* Tabs for Stocks */}
-      <div className="flex gap-4 mb-4 w-full border-b pt-2">
-        <Link href="/dashboard/stocks/explore" className="pb-2 hover:text-blue-500">
-          Explore
-        </Link>
-        <Link href="/dashboard/stocks/holdings" className="pb-2 hover:text-blue-500">
-          Holdings
-        </Link>
-        <Link href="/dashboard/stocks/positions" className="pb-2 hover:text-blue-500">
-          Positions
-        </Link>
-        <Link href="/dashboard/stocks/orders" className="pb-2 hover:text-blue-500">
-          Orders
-        </Link>
-        <Link href="/dashboard/stocks/watchlist" className="pb-2 hover:text-blue-500">
-          Watchlist
-        </Link>
-      </div>
-       {/* Market Ticker */}
-      <div className="flex gap-6 overflow-x-auto py-2 px-4 text-sm bg-gray-50 border-b">
-        {marketData.map((item) => (
-          <div key={item.name} className="flex gap-1 whitespace-nowrap">
-            <span className="font-semibold">{item.name}</span>
-            <span>{item.value.toLocaleString()}</span>
-            <span className={item.change >= 0 ? "text-green-600" : "text-red-600"}>
-              {item.change >= 0 ? "+" : ""}
-              {item.change.toFixed(2)} ({item.percent.toFixed(2)}%)
-            </span>
-          </div>
+    <div className="bg-[#0d0f10] min-h-screen text-gray-200 transition-colors duration-300">
+      {/* Top Navigation Tabs */}
+      <div className="flex gap-6 mb-4 w-full border-b border-gray-800 px-6 pt-3">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.name}
+            href={tab.href}
+            className="relative pb-3 text-sm font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200 group"
+          >
+            {tab.name}
+            <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-emerald-500 group-hover:w-full transition-all duration-300 rounded-full"></span>
+          </Link>
         ))}
       </div>
-      {/* Page content */}
-      <div className="">{children}</div>
+
+      {/* Live Market Ticker */}
+      <div className="overflow-x-auto border-b border-gray-800 bg-[#111315]">
+        <div className="flex gap-8 py-2 px-6 animate-scroll">
+          {marketData.map((item) => (
+            <motion.div
+              key={item.name}
+              className="flex items-center gap-2 whitespace-nowrap text-sm"
+              initial={{ opacity: 0, y: -3 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <span className="font-semibold text-gray-100">{item.name}</span>
+              <span className="text-gray-400">{item.value.toLocaleString()}</span>
+              <span
+                className={`font-medium ${
+                  item.change >= 0 ? "text-emerald-400" : "text-red-400"
+                }`}
+              >
+                {item.change >= 0 ? "+" : ""}
+                {item.change.toFixed(2)} ({item.percent.toFixed(2)}%)
+              </span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Page Content */}
+      <div className="p-6">{children}</div>
     </div>
   );
 }

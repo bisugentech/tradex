@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation"; // ✅ added for navigation
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 
 export default function StocksExplore() {
-  const router = useRouter(); // ✅ router instance
+  const router = useRouter();
 
   // --- Demo data ---
   const mostBought = [
@@ -47,43 +48,38 @@ export default function StocksExplore() {
     { name: "MedLife Pharma", price: 193.2, change: 2.6, changePercent: 1.37 },
   ];
 
-  const newsStocks = [
-    {
-      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp",
-      name: "Tata Consultancy Services",
-      changePercent: -1.09,
-      headline:
-        "Dismissing YSRCP leaders’ allegations on allocation of prime land to IT giants, Andhra govt defends policy.",
-      source: "The Hindu",
-      time: "2 hours ago",
-    },
-    {
-      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp",
-      name: "Tata Consultancy Services",
-      changePercent: -1.09,
-      headline:
-        "The TDP-led NDA government in Andhra Pradesh is committed to developing Visakhapatnam as the financial capital.",
-      source: "The Hindu",
-      time: "3 hours ago",
-    },
-    {
-      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp",
-      name: "Tata Consultancy Services",
-      changePercent: -1.09,
-      headline:
-        "In Q2 FY26, Infosys is projected to deliver a robust revenue performance, outpacing TCS with higher growth.",
-      source: "The Hindu BusinessLine",
-      time: "3 hours ago",
-    },
-    {
-      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp",
-      name: "Tata Consultancy Services",
-      changePercent: -1.09,
-      headline:
-        "TCS and Infosys expected to show solid Q2 results amid improving tech demand and large deal wins.",
-      source: "The Hindu BusinessLine",
-      time: "3 hours ago",
-    },
+  const newsStocks = [ 
+    { 
+      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp", 
+      name: "Tata Consultancy Services", 
+      changePercent: -1.09, 
+      headline: "Dismissing YSRCP leaders’ allegations on allocation of prime land to IT giants, Andhra govt defends policy.", 
+      source: "The Hindu", 
+      time: "2 hours ago", 
+    }, 
+    { 
+      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp", 
+      name: "Tata Consultancy Services", 
+      changePercent: -1.09, 
+      headline: "The TDP-led NDA government in Andhra Pradesh is committed to developing Visakhapatnam as the financial capital.", 
+      source: "The Hindu", 
+      time: "3 hours ago", 
+    }, 
+    { logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp", 
+      name: "Tata Consultancy Services", 
+      changePercent: -1.09, 
+      headline: "In Q2 FY26, Infosys is projected to deliver a robust revenue performance, outpacing TCS with higher growth.", 
+      source: "The Hindu BusinessLine", 
+      time: "3 hours ago", 
+    }, 
+    { 
+      logo: "https://assets-netstorage.groww.in/stock-assets/logos2/TCS.webp", 
+      name: "Tata Consultancy Services", 
+      changePercent: -1.09, 
+      headline: "TCS and Infosys expected to show solid Q2 results amid improving tech demand and large deal wins.", 
+      source: "The Hindu BusinessLine", 
+      time: "3 hours ago", 
+    }, 
   ];
 
   const [activeTab, setActiveTab] = useState("Gainers");
@@ -96,69 +92,86 @@ export default function StocksExplore() {
 
   const activeData = getActiveData();
 
-  // ✅ Navigation handler
   const handleNavigate = (name) => {
     const formattedName = name.replace(/\s+/g, "-");
     router.push(`/dashboard/${formattedName}`);
   };
 
   return (
-    <div className="w-full p-6 bg-gray-50 min-h-screen space-y-10">
+    <div className="w-full p-8 bg-[#0d0f10] min-h-screen text-gray-200 space-y-10">
       {/* === MOST BOUGHT + INVESTMENTS === */}
       <div className="flex justify-between gap-6">
         {/* Most Bought Stocks */}
         <div className="w-8/12">
-          <h2 className="text-2xl font-semibold mb-4">Most bought stocks on TradeX</h2>
+          <h2 className="text-xl font-semibold mb-4 text-gray-100">
+            Most bought stocks on TradeX
+          </h2>
           <div className="grid grid-cols-3 gap-4">
-            {mostBought.map((stock) => (
-              <div
+            {mostBought.map((stock, i) => (
+              <motion.div
                 key={stock.name}
-                onClick={() => handleNavigate(stock.name)} // ✅ added navigation
-                className="cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow hover:shadow-md transition"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+                onClick={() => handleNavigate(stock.name)}
+                className="cursor-pointer rounded-xl border border-gray-800 bg-[#111315] p-4 hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="text-gray-800 font-medium mb-1">{stock.name}</div>
-                <div className="text-gray-900 text-lg font-semibold mb-1">₹{stock.price}</div>
+                <div className="text-gray-100 font-medium mb-1">{stock.name}</div>
+                <div className="text-gray-50 text-lg font-semibold mb-1">
+                  ₹{stock.price}
+                </div>
                 <div
                   className={`text-sm font-medium ${
-                    stock.change < 0 ? "text-red-500" : "text-green-600"
+                    stock.change < 0 ? "text-red-400" : "text-emerald-400"
                   }`}
                 >
                   {stock.change} ({stock.changePercent}%)
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
         {/* Your Investments */}
-        <div className="w-4/12">
-          <h2 className="text-2xl font-semibold mb-4">Your investments</h2>
-          <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-md">
-            <div className="mb-4">
-              <div className="text-gray-500 text-base font-medium mb-1">Current</div>
-              <div className="text-3xl font-bold text-gray-800">₹52</div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="w-4/12 rounded-xl border border-gray-800 bg-[#111315] p-5 shadow"
+        >
+          <h2 className="text-xl font-semibold mb-4 text-gray-100">
+            Your investments
+          </h2>
+          <div className="mb-4">
+            <div className="text-gray-400 text-base mb-1">Current</div>
+            <div className="text-3xl font-bold text-gray-100">₹52</div>
+          </div>
+          <div className="flex flex-col gap-2 text-sm">
+            <div className="flex justify-between">
+              <span className="text-gray-400">1D returns</span>
+              <span className="text-emerald-400 font-medium">₹0.52 (1.01%)</span>
             </div>
-            <div className="flex flex-col gap-2">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500">1D returns</span>
-                <span className="text-green-600 font-medium">₹0.52 (1.01%)</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500">Total returns</span>
-                <span className="text-red-500 font-medium">-₹37.44 (41.79%)</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500">Invested</span>
-                <span className="text-gray-800 font-semibold">₹90</span>
-              </div>
+            <div className="flex justify-between">
+              <span className="text-gray-400">Total returns</span>
+              <span className="text-red-400 font-medium">-₹37.44 (41.79%)</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-400">Invested</span>
+              <span className="text-gray-100 font-semibold">₹90</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* === TOP MARKET MOVERS === */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-md">
-        <h2 className="text-2xl font-semibold mb-4">Top market movers</h2>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="rounded-xl border border-gray-800 bg-[#111315] p-6 shadow"
+      >
+        <h2 className="text-xl font-semibold mb-4 text-gray-100">
+          Top market movers
+        </h2>
 
         {/* Tabs */}
         <div className="flex gap-3 mb-4">
@@ -166,10 +179,10 @@ export default function StocksExplore() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-1 rounded-full font-medium transition ${
+              className={`px-4 py-1 rounded-full font-medium transition-all ${
                 activeTab === tab
-                  ? "bg-gray-200 text-gray-900"
-                  : "border border-gray-200 text-gray-500 hover:bg-gray-100"
+                  ? "bg-emerald-500 text-black"
+                  : "border border-gray-700 text-gray-400 hover:text-emerald-400"
               }`}
             >
               {tab}
@@ -178,8 +191,8 @@ export default function StocksExplore() {
         </div>
 
         {/* Table */}
-        <table className="w-full">
-          <thead className="text-gray-500 border-b">
+        <table className="w-full text-sm">
+          <thead className="text-gray-500 border-b border-gray-800">
             <tr>
               <th className="text-left py-2">Company</th>
               <th className="text-left py-2">Market price (1D)</th>
@@ -190,45 +203,51 @@ export default function StocksExplore() {
             {activeData.map((stock) => (
               <tr
                 key={stock.name}
-                onClick={() => handleNavigate(stock.name)} // ✅ added navigation
-                className="cursor-pointer border-b last:border-0 hover:bg-gray-50 transition"
+                onClick={() => handleNavigate(stock.name)}
+                className="cursor-pointer border-b border-gray-800 hover:bg-[#1a1c1f] transition"
               >
-                <td className="py-3 font-medium text-gray-800">{stock.name}</td>
-                <td className="py-3 text-gray-700">
+                <td className="py-3 font-medium text-gray-200">{stock.name}</td>
+                <td className="py-3 text-gray-300">
                   ₹{stock.price.toLocaleString()}{" "}
                   <span
                     className={`font-medium ${
-                      stock.change < 0 ? "text-red-500" : "text-green-600"
+                      stock.change < 0 ? "text-red-400" : "text-emerald-400"
                     }`}
                   >
                     {stock.change > 0 ? "+" : ""}
                     {stock.change} ({stock.changePercent}%)
                   </span>
                 </td>
-                <td className="py-3 text-gray-600">{stock.volume}</td>
+                <td className="py-3 text-gray-500">{stock.volume}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </motion.div>
 
       {/* === STOCKS LISTED TODAY === */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-md">
-        <h2 className="text-2xl font-semibold mb-4">Stocks listed today</h2>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="rounded-xl border border-gray-800 bg-[#111315] p-6 shadow"
+      >
+        <h2 className="text-xl font-semibold mb-4 text-gray-100">
+          Stocks listed today
+        </h2>
         <div className="grid grid-cols-5 gap-4">
           {newStocks.map((stock) => (
             <div
               key={stock.name}
-              onClick={() => handleNavigate(stock.name)} // ✅ added navigation
-              className="cursor-pointer rounded-xl border border-gray-200 p-4 text-center hover:shadow-md transition"
+              onClick={() => handleNavigate(stock.name)}
+              className="cursor-pointer rounded-xl border border-gray-800 bg-[#141618] p-4 text-center hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="font-medium text-gray-800 mb-1">{stock.name}</div>
-              <div className="text-gray-900 font-semibold text-lg mb-1">
+              <div className="font-medium text-gray-100 mb-1">{stock.name}</div>
+              <div className="text-gray-50 font-semibold text-lg mb-1">
                 ₹{stock.price}
               </div>
               <div
                 className={`text-sm font-medium ${
-                  stock.change < 0 ? "text-red-500" : "text-green-600"
+                  stock.change < 0 ? "text-red-400" : "text-emerald-400"
                 }`}
               >
                 {stock.change > 0 ? "+" : ""}
@@ -237,31 +256,36 @@ export default function StocksExplore() {
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* === STOCKS IN NEWS TODAY === */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-md">
-        <h2 className="text-2xl font-semibold mb-6">Stocks in news today</h2>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="rounded-xl border border-gray-800 bg-[#111315] p-6 shadow"
+      >
+        <h2 className="text-xl font-semibold mb-6 text-gray-100">
+          Stocks in news today
+        </h2>
         <div className="grid grid-cols-2 gap-6">
           {newsStocks.map((news, idx) => (
             <div
               key={idx}
-              // onClick={() => handleNavigate(news.name)} // ✅ added navigation
-              className="cursor-pointer border border-gray-200 rounded-xl p-4 flex gap-4 hover:shadow-md transition"
+              className="cursor-pointer border border-gray-800 rounded-xl p-4 flex gap-4 bg-[#141618] hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1"
             >
               <img
                 src={news.logo}
                 alt={news.name}
-                className="w-12 h-12 rounded-md bg-gray-100 object-contain"
+                className="w-12 h-12 rounded-md bg-[#0d0f10] object-contain"
               />
               <div className="flex-1">
                 <div className="flex justify-between items-center mb-1">
-                  <p className="font-semibold text-gray-800">{news.name}</p>
-                  <p className="text-red-500 font-medium text-sm">
+                  <p className="font-semibold text-gray-100">{news.name}</p>
+                  <p className="text-red-400 font-medium text-sm">
                     {news.changePercent}%
                   </p>
                 </div>
-                <p className="text-gray-700 text-sm mb-2 line-clamp-2">
+                <p className="text-gray-400 text-sm mb-2 line-clamp-2">
                   {news.headline}
                 </p>
                 <p className="text-gray-500 text-xs">
@@ -271,10 +295,10 @@ export default function StocksExplore() {
             </div>
           ))}
         </div>
-        <div className="text-green-600 font-medium text-sm mt-4 cursor-pointer hover:underline">
+        <div className="text-emerald-400 font-medium text-sm mt-4 cursor-pointer hover:underline">
           See more news →
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

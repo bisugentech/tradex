@@ -36,7 +36,6 @@ export default function Navbar() {
   ]);
 
   const notificationRef = useRef(null);
-
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const navLinks = [
@@ -55,10 +54,9 @@ export default function Navbar() {
     ],
   };
 
-  // Close dropdown if clicked outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (notificationRef.current && !notificationRef.current.contains(event.target)) {
+    const handleClickOutside = (e) => {
+      if (notificationRef.current && !notificationRef.current.contains(e.target)) {
         setShowNotifications(false);
       }
     };
@@ -66,27 +64,20 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Mark all as read
   const markAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
 
   return (
-    <header className="w-full border-b bg-white relative z-50">
-      <div className="flex items-center justify-between px-8 py-3">
+    <header className="w-full border-b border-gray-800 bg-[#0d0f10]/95 backdrop-blur-md relative z-50 shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all duration-300">
+      <div className="flex items-center justify-between px-8 py-4">
         {/* Left Section */}
         <div className="flex items-center gap-8">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="App Logo"
-              width={32}
-              height={32}
-              className="rounded-full"
-            />
+          <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition">
+            <Image src="/logo.png" alt="Tradex Logo" width={34} height={34} className="rounded-full" />
+            <span className="text-lg font-semibold text-gray-100 tracking-tight">TradeX</span>
           </div>
 
-          {/* Nav Links */}
           <nav className="flex items-center gap-6">
             {navLinks.map((link) => {
               const isActive = pathname.startsWith(link.href);
@@ -94,9 +85,9 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-[15px] font-medium ${
-                    isActive ? "text-gray-900 font-semibold" : "text-gray-500"
-                  } hover:text-gray-900 transition`}
+                  className={`text-sm font-medium transition-all duration-200 ${
+                    isActive ? "text-white" : "text-gray-400 hover:text-gray-200"
+                  }`}
                 >
                   {link.name}
                 </Link>
@@ -106,52 +97,44 @@ export default function Navbar() {
         </div>
 
         {/* Right Section */}
-        <div className="flex items-center gap-5 relative">
-          {/* Search Input */}
+        <div className="flex items-center gap-6 relative">
+          {/* Search */}
           <div
             className="relative hidden sm:flex items-center cursor-pointer"
             onClick={() => setSearchOpen(true)}
           >
-            <Search
-              size={16}
-              className="absolute left-3 text-gray-400 pointer-events-none"
-            />
+            <Search size={16} className="absolute left-3 text-gray-400" />
             <input
               type="text"
-              placeholder="Search Groww..."
+              placeholder="Search TradeX..."
               readOnly
-              className="pl-9 pr-12 py-1.5 w-64 text-sm border border-gray-200 rounded-md outline-none cursor-pointer bg-gray-50"
+              className="pl-9 pr-12 py-1.5 w-64 text-sm bg-[#1a1d1f] border border-gray-800 rounded-md text-gray-200 placeholder-gray-500 focus:outline-none"
             />
-            <span className="absolute right-2 text-xs text-gray-400">
-              Ctrl+K
-            </span>
+            <span className="absolute right-2 text-xs text-gray-500">Ctrl+K</span>
           </div>
 
-          {/* 🔔 Notifications */}
+          {/* Notifications */}
           <div className="relative" ref={notificationRef}>
             <button
-              className="p-2 hover:bg-gray-100 rounded-full relative"
-              onClick={() => setShowNotifications((prev) => !prev)}
+              className="p-2 hover:bg-[#1a1d1f] rounded-full relative transition"
+              onClick={() => setShowNotifications((p) => !p)}
             >
-              <Bell size={18} className="text-gray-700" />
+              <Bell size={18} className="text-gray-300" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-green-500 text-white text-[10px] font-semibold rounded-full px-[5px] py-[1px]">
+                <span className="absolute -top-0.5 -right-0.5 bg-emerald-500 text-white text-[10px] font-semibold rounded-full px-[5px] py-[1px] shadow-md">
                   {unreadCount}
                 </span>
               )}
             </button>
 
-            {/* Notification Dropdown */}
             {showNotifications && (
-              <div className="absolute right-0 mt-3 w-80 bg-white shadow-xl rounded-xl border border-gray-100 overflow-hidden animate-fade-in">
-                <div className="px-4 py-3 border-b flex justify-between items-center">
-                  <h3 className="font-semibold text-gray-800 text-sm">
-                    Notifications
-                  </h3>
+              <div className="absolute right-0 mt-3 w-80 bg-[#1a1d1f] border border-gray-800 rounded-xl shadow-lg animate-fadeIn">
+                <div className="px-4 py-3 border-b border-gray-800 flex justify-between items-center">
+                  <h3 className="font-semibold text-gray-100 text-sm">Notifications</h3>
                   {unreadCount > 0 && (
                     <button
                       onClick={markAllRead}
-                      className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                      className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
                     >
                       <CheckCircle2 size={12} /> Mark all as read
                     </button>
@@ -162,71 +145,67 @@ export default function Navbar() {
                   {notifications.map((n) => (
                     <div
                       key={n.id}
-                      className={`px-4 py-3 border-b last:border-0 cursor-pointer hover:bg-gray-50 transition ${
-                        !n.read ? "bg-gray-50" : ""
+                      className={`px-4 py-3 border-b border-gray-800 last:border-0 cursor-pointer hover:bg-[#202426] transition ${
+                        !n.read ? "bg-[#16191b]" : ""
                       }`}
                     >
-                      <h4 className="text-sm font-semibold text-gray-800">
-                        {n.title}
-                      </h4>
-                      <p className="text-xs text-gray-600 mt-0.5">{n.message}</p>
-                      <div className="flex items-center gap-1 mt-1 text-xs text-gray-400">
+                      <h4 className="text-sm font-semibold text-gray-100">{n.title}</h4>
+                      <p className="text-xs text-gray-400 mt-0.5">{n.message}</p>
+                      <div className="flex items-center gap-1 mt-1 text-xs text-gray-500">
                         <Clock size={12} /> {n.time}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="px-4 py-2 text-center text-sm text-blue-600 hover:underline cursor-pointer">
+                <div className="px-4 py-2 text-center text-sm text-emerald-400 hover:text-emerald-300 hover:underline cursor-pointer">
                   View all notifications
                 </div>
               </div>
             )}
           </div>
 
-          {/* 👤 Profile */}
+          {/* Profile */}
           <Image
             src="/profile.png"
             alt="Profile"
-            width={32}
-            height={32}
-            className="rounded-full cursor-pointer"
+            width={34}
+            height={34}
+            className="rounded-full cursor-pointer border border-gray-700 hover:scale-105 transition"
             onClick={() => router.push("/dashboard/user")}
           />
         </div>
       </div>
 
-      {/* 🔍 Search Modal */}
+      {/* Search Modal */}
       {searchOpen && (
-        <div className="fixed inset-0 bg-black/40 flex justify-center items-start pt-24 z-50">
-          <div className="bg-white rounded-2xl shadow-xl w-[600px] max-w-[90%] p-4 relative">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-start pt-24 z-50 animate-fadeIn">
+          <div className="bg-[#121416] border border-gray-800 rounded-2xl shadow-xl w-[600px] max-w-[90%] p-5 relative animate-slideDown">
             <button
-              className="absolute right-4 top-4 text-gray-500 hover:text-black"
+              className="absolute right-4 top-4 text-gray-400 hover:text-white transition"
               onClick={() => setSearchOpen(false)}
             >
               <X size={18} />
             </button>
 
-            {/* Search Input */}
-            <div className="flex items-center gap-2 border border-gray-200 rounded-md px-3 py-2">
+            <div className="flex items-center gap-2 border border-gray-700 rounded-md px-3 py-2 bg-[#1a1d1f]">
               <Search size={16} className="text-gray-400" />
               <input
                 type="text"
-                placeholder="Search Groww..."
+                placeholder="Search TradeX..."
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="flex-1 outline-none text-sm"
+                className="flex-1 bg-transparent outline-none text-sm text-gray-200"
               />
             </div>
 
-            {/* Filter Buttons */}
             <div className="flex gap-2 mt-3">
               {["All", "Stocks", "F&O", "Mutual Funds", "ETF", "FAQs"].map(
                 (filter) => (
                   <button
                     key={filter}
-                    className="px-3 py-1.5 text-sm rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700"
+                    className="px-3 py-1.5 text-sm rounded-full bg-[#1e2123] hover:bg-[#262a2d] text-gray-300 transition"
                   >
                     {filter}
                   </button>
@@ -234,16 +213,15 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Results */}
             <div className="mt-4 space-y-2 max-h-72 overflow-y-auto">
               {sampleResults.all.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded-md cursor-pointer"
+                  className="flex items-center gap-3 hover:bg-[#1a1d1f] p-2 rounded-md cursor-pointer transition"
                 >
-                  <span className="w-5 h-5 rounded-full bg-gray-200" />
+                  <span className="w-5 h-5 rounded-full bg-gray-700" />
                   <div>
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-gray-100">
                       {item.name}
                     </p>
                     <p className="text-xs text-gray-500">{item.type}</p>
@@ -257,3 +235,4 @@ export default function Navbar() {
     </header>
   );
 }
+
