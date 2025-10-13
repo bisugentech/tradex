@@ -1,103 +1,132 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, LineChart, BarChart3, ShieldCheck, Smartphone } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-[#0a0b0f] text-gray-100 font-sans flex flex-col">
+      {/* NAVBAR */}
+      <header className="flex items-center justify-between px-8 py-4 border-b border-gray-800 bg-[#0a0b0f]/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="flex items-center gap-3">
+          <Image src="/logo.png" alt="TradeX Logo" width={36} height={36} className="rounded-full" />
+          <h1 className="text-xl font-semibold text-white">TradeX</h1>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <nav className="hidden md:flex items-center gap-8 text-sm">
+          <Link href="#features" className="hover:text-white/90 transition">Features</Link>
+          <Link href="#about" className="hover:text-white/90 transition">About</Link>
+          <Link href="#pricing" className="hover:text-white/90 transition">Pricing</Link>
+          <Link href="#contact" className="hover:text-white/90 transition">Contact</Link>
+        </nav>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/dashboard/stocks"
+            className="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-400 rounded-lg text-sm font-medium hover:opacity-90 transition"
+          >
+            Launch App
+          </Link>
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="flex flex-col items-center justify-center flex-1 text-center px-6 py-24 relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,153,0.15),transparent_70%)]"></div>
+        <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          Trade Smarter with <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500">TradeX</span>
+        </h2>
+        <p className="text-gray-400 max-w-2xl text-lg mb-10">
+          Your all-in-one platform for Stocks, F&O, and Mutual Funds — built for next-gen investors.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/dashboard/stocks"
+            className="px-6 py-3 bg-green-500 text-black rounded-lg font-semibold hover:bg-green-400 transition"
+          >
+            Get Started
+          </Link>
+          <Link
+            href="#features"
+            className="px-6 py-3 border border-gray-700 rounded-lg font-semibold text-gray-300 hover:border-green-400 transition"
+          >
+            Learn More
+          </Link>
+        </div>
+
+        <div className="mt-16 relative w-full flex justify-center">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/dashboard-preview.png"
+            alt="Dashboard Preview"
+            width={900}
+            height={500}
+            className="rounded-2xl shadow-2xl border border-gray-800"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+        </div>
+      </section>
+
+      {/* FEATURES SECTION */}
+      <section id="features" className="py-24 px-6 bg-[#0c0d12] border-t border-gray-800">
+        <h3 className="text-center text-3xl font-bold mb-12">Why Choose TradeX?</h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+          <FeatureCard
+            icon={<LineChart size={28} className="text-green-400" />}
+            title="Advanced Analytics"
+            desc="Track live charts, insights, and portfolio performance in real-time with AI-powered analytics."
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <FeatureCard
+            icon={<BarChart3 size={28} className="text-blue-400" />}
+            title="Smart Investing"
+            desc="Automated SIPs, investment recommendations, and goal tracking — all personalized for you."
           />
-          Go to nextjs.org →
-        </a>
+          <FeatureCard
+            icon={<ShieldCheck size={28} className="text-emerald-400" />}
+            title="Secure & Reliable"
+            desc="End-to-end encryption with 2FA and multi-layered protection for all your trades."
+          />
+        </div>
+      </section>
+
+      {/* MOBILE APP PROMO */}
+      <section className="py-20 px-6 text-center relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(0,255,153,0.1),transparent_70%)]"></div>
+        <div className="max-w-3xl mx-auto">
+          <Smartphone className="mx-auto text-green-400 mb-4" size={42} />
+          <h3 className="text-3xl font-semibold mb-4">Trade Anywhere, Anytime 📱</h3>
+          <p className="text-gray-400 mb-8">
+            Stay connected with the markets wherever you are. The TradeX mobile app lets you monitor and invest with ease.
+          </p>
+          <div className="flex justify-center gap-4 flex-wrap">
+            <button className="px-6 py-3 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition flex items-center gap-2">
+              <Image src="/playstore.svg" alt="Play Store" width={20} height={20} />
+              Get on Play Store
+            </button>
+            <button className="px-6 py-3 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition flex items-center gap-2">
+              <Image src="/apple.svg" alt="App Store" width={20} height={20} />
+              Download on App Store
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-gray-800 py-8 text-center text-sm text-gray-500">
+        <p>© {new Date().getFullYear()} <span className="text-gray-300 font-medium">TradeX</span>. All rights reserved.</p>
+        <div className="mt-2 flex justify-center gap-4">
+          <Link href="#" className="hover:text-green-400 transition">Privacy Policy</Link>
+          <Link href="#" className="hover:text-green-400 transition">Terms of Service</Link>
+        </div>
       </footer>
+    </div>
+  );
+}
+
+function FeatureCard({ icon, title, desc }) {
+  return (
+    <div className="bg-[#111217] rounded-2xl p-6 border border-gray-800 hover:border-green-400/50 transition-all duration-300 shadow-lg hover:shadow-green-500/10">
+      <div className="mb-4">{icon}</div>
+      <h4 className="text-lg font-semibold mb-2">{title}</h4>
+      <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
     </div>
   );
 }
