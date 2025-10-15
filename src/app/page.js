@@ -22,6 +22,8 @@ import Footer from "@/components/Footer";
 import FaqSection from "@/components/FaqSection";
 import LatestNews from "@/components/LatestNews";
 import WhyTradeX from "@/components/WhyTradeX";
+import LearnStockMarket from "@/components/LearnStockMarket";
+import Testimonials from "@/components/Testimonials";
 
 
 export default function Home() {
@@ -106,42 +108,54 @@ export default function Home() {
       <DematSteps selectedLang={selectedLang} />
       <InvestmentOptions selectedLang={selectedLang} />
       <Features selectedLang={selectedLang} />
+      <LearnStockMarket selectedLang={selectedLang} />
 
 
 
 
       <LatestNews selectedLang={selectedLang} />
       <WhyTradeX selectedLang={selectedLang} />
+      <Testimonials selectedLang={selectedLang} />
       <FaqSection selectedLang={selectedLang} />
       {/* MOBILE APP PROMO */}
+     {/* MOBILE APP PROMO */}
       <section className="py-20 px-6 text-center relative bg-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(168,224,99,0.15),transparent_70%)]"></div>
         <div className="max-w-3xl mx-auto">
           <Smartphone className="mx-auto text-[#34C759] mb-4" size={42} />
+          
+          {/* Heading */}
           <h3 className="text-3xl font-semibold mb-4 text-[#1E1E1E]">
-            Trade Anywhere, Anytime 📱
+            {selectedLang === "Hindi" && "कहीं भी, कभी भी ट्रेड करें 📱"}
+            {selectedLang === "Marathi" && "कोठेही, कधीही ट्रेड करा 📱"}
+            {selectedLang === "English" && "Trade Anywhere, Anytime 📱"}
           </h3>
+          
+          {/* Description */}
           <p className="text-gray-600 mb-8">
-            Stay connected with the markets wherever you are. The TradeX mobile
-            app lets you monitor and invest with ease.
+            {selectedLang === "Hindi" && "बाजारों से जुड़े रहें चाहे आप कहीं भी हों। TradeX मोबाइल ऐप के साथ आसानी से निवेश और मॉनिटर करें।"}
+            {selectedLang === "Marathi" && "बाजाराशी कनेक्टेड रहा, कुठेही असलात तरी. TradeX मोबाइल अॅप वापरून सहजपणे गुंतवणूक आणि मॉनिटर करा."}
+            {selectedLang === "English" && "Stay connected with the markets wherever you are. The TradeX mobile app lets you monitor and invest with ease."}
           </p>
+          
+          {/* Buttons */}
           <div className="flex justify-center gap-4 flex-wrap">
             <button className="px-6 py-3 bg-[#A8E063] text-[#1E1E1E] rounded-lg font-semibold hover:bg-[#34C759] transition flex items-center gap-2">
-              <Image
-                src="/playStore.png"
-                alt="Play Store"
-                width={20}
-                height={20}
-              />
-              Get on Play Store
+              <Image src="/playStore.png" alt="Play Store" width={20} height={20} />
+              {selectedLang === "Hindi" && "प्ले स्टोर पर पाएं"}
+              {selectedLang === "Marathi" && "प्ले स्टोर वर मिळवा"}
+              {selectedLang === "English" && "Get on Play Store"}
             </button>
             <button className="px-6 py-3 bg-[#A8E063] text-[#1E1E1E] rounded-lg font-semibold hover:bg-[#34C759] transition flex items-center gap-2">
               <Image src="/appStore.png" alt="App Store" width={40} height={40} />
-              Download on App Store
+              {selectedLang === "Hindi" && "ऐप स्टोर से डाउनलोड करें"}
+              {selectedLang === "Marathi" && "ऍप स्टोर वर डाउनलोड करा"}
+              {selectedLang === "English" && "Download on App Store"}
             </button>
           </div>
         </div>
       </section>
+
       <Footer selectedLang={selectedLang} />
 
       
