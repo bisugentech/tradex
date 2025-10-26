@@ -23,7 +23,8 @@ import FaqSection from "@/components/FaqSection";
 import LatestNews from "@/components/LatestNews";
 import WhyTradeX from "@/components/WhyTradeX";
 import LearnStockMarket from "@/components/LearnStockMarket";
-import Testimonials from "@/components/Testimonials";
+import TradingToolsCalculators from "@/components/TradingToolsCalculators";
+import ReferralProgram from "@/components/ReferralProgram";
 
 
 export default function Home() {
@@ -100,7 +101,7 @@ export default function Home() {
           src="/dashboard-preview.png"
           alt="Dashboard Preview"
           width={900}
-          height={500}
+          height={800}
           className="rounded-2xl shadow-xl border border-gray-200"
         />
       </div>
@@ -108,14 +109,11 @@ export default function Home() {
       <DematSteps selectedLang={selectedLang} />
       <InvestmentOptions selectedLang={selectedLang} />
       <Features selectedLang={selectedLang} />
+      <TradingToolsCalculators selectedLang={selectedLang} />
+      <ReferralProgram selectedLang={selectedLang} />
       <LearnStockMarket selectedLang={selectedLang} />
-
-
-
-
       <LatestNews selectedLang={selectedLang} />
       <WhyTradeX selectedLang={selectedLang} />
-      <Testimonials selectedLang={selectedLang} />
       <FaqSection selectedLang={selectedLang} />
       {/* MOBILE APP PROMO */}
      {/* MOBILE APP PROMO */}

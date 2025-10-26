@@ -5,15 +5,22 @@ import { useState } from "react";
 
 export default function Header({ selectedLang, onLangChange, onLoginClick }) {
   const [showLangMenu, setShowLangMenu] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
   const languages = [
-  { label: "English", value: "English" },
-  { label: "Marathi (मराठी)", value: "Marathi" },
-  { label: "Hindi (हिंदी)", value: "Hindi" },
-];
+    { label: "English", value: "English" },
+    { label: "Marathi (मराठी)", value: "Marathi" },
+    { label: "Hindi (हिंदी)", value: "Hindi" },
+  ];
 
   // --- All Text Translations ---
   const translations = {
     English: {
+      stocks: "Stocks",
+      fno: "F&O",
+      mutualFund: "Mutual Fund",
+      more: "More",
       features: "Features",
       about: "About",
       pricing: "Pricing",
@@ -21,7 +28,11 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
       login: "Login",
       openAccount: "Open Account",
     },
-    Hindi : {
+    Hindi: {
+      stocks: "स्टॉक्स",
+      fno: "F&O",
+      mutualFund: "म्यूचुअल फंड",
+      more: "अधिक",
       features: "विशेषताएँ",
       about: "हमारे बारे में",
       pricing: "मूल्य निर्धारण",
@@ -30,6 +41,10 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
       openAccount: "खाता खोलें",
     },
     Marathi: {
+      stocks: "स्टॉक्स",
+      fno: "F&O",
+      mutualFund: "म्युच्युअल फंड",
+      more: "अधिक",
       features: "वैशिष्ट्ये",
       about: "आमच्याबद्दल",
       pricing: "किंमत",
@@ -46,8 +61,15 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
     setShowLangMenu(false);
   };
 
+  const moreMenuItems = [
+    { label: t.features, href: "#features" },
+    { label: t.about, href: "#about" },
+    { label: t.pricing, href: "#pricing" },
+    { label: t.contact, href: "#contact" },
+  ];
+
   return (
-    <header className="flex items-center justify-between px-8 py-4 border-b border-gray-200 bg-white sticky top-0 z-50 shadow-sm">
+    <header className="flex items-center justify-between px-4 md:px-8 py-4 border-b border-gray-200 bg-white sticky top-0 z-50 shadow-sm">
       {/* Logo */}
       <div className="flex items-center gap-3">
         <Image
@@ -60,33 +82,64 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
         <h1 className="text-xl font-semibold text-[#1E1E1E]">TradeX</h1>
       </div>
 
-      {/* Navbar Links */}
-      <nav className="hidden md:flex items-center gap-8 text-sm">
-        <Link href="#features" className="hover:text-[#34C759] transition">
-          {t.features}
+      {/* Desktop Navbar Links */}
+      <nav className="hidden lg:flex items-center gap-6 text-sm">
+        <Link href="/stocks" className="hover:text-[#34C759] transition font-medium">
+          {t.stocks}
         </Link>
-        <Link href="#about" className="hover:text-[#34C759] transition">
-          {t.about}
+        <Link href="/fno" className="hover:text-[#34C759] transition font-medium">
+          {t.fno}
         </Link>
-        <Link href="#pricing" className="hover:text-[#34C759] transition">
-          {t.pricing}
+        <Link href="/mutual-fund" className="hover:text-[#34C759] transition font-medium">
+          {t.mutualFund}
         </Link>
-        <Link href="#contact" className="hover:text-[#34C759] transition">
-          {t.contact}
-        </Link>
+        
+        {/* More Dropdown */}
+        <div 
+          className="relative"
+          onMouseEnter={() => setShowMoreMenu(true)}
+          onMouseLeave={() => setShowMoreMenu(false)}
+        >
+          <button className="hover:text-[#34C759] transition font-medium flex items-center gap-1">
+            {t.more}
+            <svg 
+              className={`w-4 h-4 transition-transform ${showMoreMenu ? 'rotate-180' : ''}`} 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          {showMoreMenu && (
+            <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg">
+              {moreMenuItems.map((item, index) => (
+                <Link
+                  key={index}
+                  href={item.href}
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#34C759] transition first:rounded-t-lg last:rounded-b-lg"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
 
-      {/* Buttons + Language */}
-      <div className="flex items-center gap-4 relative">
+      {/* Right Side Actions */}
+      <div className="flex items-center gap-2 md:gap-4 relative">
+        {/* Desktop Login/Account Buttons */}
         <button
           onClick={onLoginClick}
-          className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-[#1E1E1E] hover:border-[#34C759] hover:text-[#34C759] transition"
+          className="hidden md:block px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-[#1E1E1E] hover:border-[#34C759] hover:text-[#34C759] transition"
         >
           {t.login}
         </button>
         <button
           onClick={onLoginClick}
-          className="px-4 py-2 bg-[#34C759] rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#2EB94C] transition"
+          className="hidden md:block px-4 py-2 bg-[#34C759] rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#2EB94C] transition"
         >
           {t.openAccount}
         </button>
@@ -94,7 +147,7 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
         {/* Language Selector */}
         <div
           onClick={() => setShowLangMenu(!showLangMenu)}
-          className="cursor-pointer hover:opacity-80 transition"
+          className="cursor-pointer hover:opacity-80 transition relative"
         >
           <svg
             width="40"
@@ -112,24 +165,116 @@ export default function Header({ selectedLang, onLangChange, onLoginClick }) {
           </svg>
 
           {showLangMenu && (
-            <div className="absolute top-8 right-0 mt-2 w-36 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-                {languages.map((lang) => (
+            <div className="absolute top-full right-0 mt-2 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+              {languages.map((lang) => (
                 <button
-                    key={lang.value}
-                    onClick={() => handleLangSelect(lang.value)} // use value internally
-                    className={`block w-full text-left px-4 py-2 text-sm ${
+                  key={lang.value}
+                  onClick={() => handleLangSelect(lang.value)}
+                  className={`block w-full text-left px-4 py-2 text-sm ${
                     selectedLang === lang.value
-                        ? "text-[#34C759] font-medium"
-                        : "text-gray-700"
-                    } hover:bg-gray-50 transition`}
+                      ? "text-[#34C759] font-medium"
+                      : "text-gray-700"
+                  } hover:bg-gray-50 transition first:rounded-t-lg last:rounded-b-lg`}
                 >
-                    {selectedLang === lang.value && "✔️ "} {lang.label} {/* show label to user */}
+                  {selectedLang === lang.value && "✔️ "} {lang.label}
                 </button>
-                ))}
+              ))}
             </div>
-            )}
+          )}
         </div>
+
+        {/* Mobile Hamburger Menu */}
+        <button
+          onClick={() => setShowMobileMenu(!showMobileMenu)}
+          className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            {showMobileMenu ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 shadow-lg">
+          <nav className="flex flex-col p-4 gap-2">
+            <Link
+              href="/stocks"
+              className="px-4 py-3 hover:bg-gray-50 hover:text-[#34C759] rounded-lg transition font-medium"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              {t.stocks}
+            </Link>
+            <Link
+              href="/fno"
+              className="px-4 py-3 hover:bg-gray-50 hover:text-[#34C759] rounded-lg transition font-medium"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              {t.fno}
+            </Link>
+            <Link
+              href="/mutual-fund"
+              className="px-4 py-3 hover:bg-gray-50 hover:text-[#34C759] rounded-lg transition font-medium"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              {t.mutualFund}
+            </Link>
+            
+            <div className="border-t border-gray-200 my-2"></div>
+            
+            {moreMenuItems.map((item, index) => (
+              <Link
+                key={index}
+                href={item.href}
+                className="px-4 py-3 hover:bg-gray-50 hover:text-[#34C759] rounded-lg transition"
+                onClick={() => setShowMobileMenu(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            
+            <div className="border-t border-gray-200 my-2"></div>
+            
+            <button
+              onClick={() => {
+                onLoginClick();
+                setShowMobileMenu(false);
+              }}
+              className="px-4 py-3 border border-gray-300 rounded-lg text-sm font-medium text-[#1E1E1E] hover:border-[#34C759] hover:text-[#34C759] transition"
+            >
+              {t.login}
+            </button>
+            <button
+              onClick={() => {
+                onLoginClick();
+                setShowMobileMenu(false);
+              }}
+              className="px-4 py-3 bg-[#34C759] rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#2EB94C] transition"
+            >
+              {t.openAccount}
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

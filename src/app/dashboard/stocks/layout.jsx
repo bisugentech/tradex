@@ -38,14 +38,14 @@ export default function StocksLayout({ children }) {
   ];
 
   return (
-    <div className="bg-[#0d0f10] min-h-screen text-gray-200 transition-colors duration-300">
+    <div className="bg-gradient-to-br from-gray-50 via-white to-gray-100 min-h-screen text-gray-800 transition-colors duration-300">
       {/* Top Navigation Tabs */}
-      <div className="flex gap-6 mb-4 w-full border-b border-gray-800 px-6 pt-3">
+      <div className="flex gap-6 w-full border-b border-gray-200 px-6 pt-3 bg-white/60 backdrop-blur-sm">
         {tabs.map((tab) => (
           <Link
             key={tab.name}
             href={tab.href}
-            className="relative pb-3 text-sm font-medium text-gray-400 hover:text-emerald-400 transition-colors duration-200 group"
+            className="relative pb-3 text-sm font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-200 group"
           >
             {tab.name}
             <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-emerald-500 group-hover:w-full transition-all duration-300 rounded-full"></span>
@@ -54,7 +54,7 @@ export default function StocksLayout({ children }) {
       </div>
 
       {/* Live Market Ticker */}
-      <div className="overflow-x-auto border-b border-gray-800 bg-[#111315]">
+      <div className="overflow-x-auto border-b border-gray-200 bg-white/70 backdrop-blur-sm shadow-sm">
         <div className="flex gap-8 py-2 px-6 animate-scroll">
           {marketData.map((item) => (
             <motion.div
@@ -64,11 +64,11 @@ export default function StocksLayout({ children }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <span className="font-semibold text-gray-100">{item.name}</span>
-              <span className="text-gray-400">{item.value.toLocaleString()}</span>
+              <span className="font-semibold text-gray-900">{item.name}</span>
+              <span className="text-gray-700">{item.value.toLocaleString()}</span>
               <span
                 className={`font-medium ${
-                  item.change >= 0 ? "text-emerald-400" : "text-red-400"
+                  item.change >= 0 ? "text-emerald-600" : "text-red-600"
                 }`}
               >
                 {item.change >= 0 ? "+" : ""}
@@ -80,7 +80,7 @@ export default function StocksLayout({ children }) {
       </div>
 
       {/* Page Content */}
-      <div className="p-6">{children}</div>
+      <div className="overflow-auto">{children}</div>
     </div>
   );
 }

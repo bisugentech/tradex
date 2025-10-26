@@ -2,7 +2,6 @@
 import React from "react";
 
 export default function HeroSection({ selectedLang }) {
-    console
   const translations = {
     English: {
       title: (
@@ -34,7 +33,7 @@ export default function HeroSection({ selectedLang }) {
     Hindi: {
       title: (
         <>
-          समझदारी से ट्रेड करें{" "}
+          स्मार्ट ट्रेड करें{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34C759] to-[#A8E063]">
             TradeX
           </span>{" "}
@@ -95,85 +94,104 @@ export default function HeroSection({ selectedLang }) {
   const t = translations[selectedLang] || translations.English;
 
   return (
-    <section className="flex flex-col items-center justify-center flex-1 text-center px-6 py-10 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(52,199,89,0.1),transparent_70%)] pointer-events-none"></div>
+    <section className="min-h-screen flex items-center justify-center px-6 py-20 relative bg-white overflow-hidden">
+      {/* Minimalist Background - Subtle gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-gray-50 via-white to-gray-50"></div>
+      
+      {/* Single subtle orb */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-br from-[#34C759]/5 to-[#4F46E5]/5 rounded-full blur-3xl"></div>
 
-      {/* Title */}
-      <h2 className="text-5xl md:text-6xl font-bold mb-4 leading-tight">
-        {t.title}
-      </h2>
+      <div className="relative z-10 w-full max-w-4xl mx-auto text-center">
+        
+        {/* Title - Cleaner spacing */}
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          {t.title}
+        </h1>
 
-      {/* Subtitle */}
-      <p className="text-gray-600 max-w-2xl text-lg mb-8">{t.subtitle}</p>
-
-      {/* ₹0 Brokerage Section */}
-      <div className="mb-6">
-        <p className="text-2xl md:text-3xl font-bold text-gray-900">
-          {t.investText}
+        {/* Subtitle - Better readability */}
+        <p className="text-gray-600 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+          {t.subtitle}
         </p>
-        <p className="text-sm text-gray-600 mt-1">{t.openText}</p>
-      </div>
 
-      {/* Mobile Input */}
-      <div className="w-full max-w-md mb-6 mx-auto">
-        <div className="flex rounded-lg overflow-hidden border border-gray-300 shadow-sm bg-white">
-          <span className="flex items-center px-3 text-gray-600 border-r border-gray-300 bg-gray-50">
-            +91
-          </span>
-          <input
-            type="tel"
-            placeholder={t.inputPlaceholder}
-            className="flex-1 px-4 py-3 outline-none text-gray-700 placeholder-gray-400"
-          />
-          <button className="px-5 bg-[#4F46E5] hover:bg-[#4338CA] transition flex items-center justify-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 12h14M12 5l7 7-7 7"
-              />
-            </svg>
-          </button>
+        {/* Inline Brokerage Info - Cleaner design */}
+        <div className="mb-10">
+          <p className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+            {t.investText}
+          </p>
+          <p className="text-base text-gray-600">{t.openText}</p>
         </div>
-      </div>
 
-      {/* Info Badges */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-700">
-        <div className="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5 text-[#34C759]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+        {/* Mobile Input - Centered and prominent */}
+        <div className="w-full max-w-lg mx-auto mb-12">
+          <div className="flex rounded-2xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:shadow-md hover:border-[#34C759]/30 transition-all duration-300 focus-within:border-[#34C759] focus-within:shadow-md">
+            <div className="flex items-center px-4 text-gray-700 border-r border-gray-200 font-medium text-sm">
+              +91
+            </div>
+            <input
+              type="tel"
+              placeholder={t.inputPlaceholder}
+              maxLength="10"
+              className="flex-1 px-5 py-4 outline-none text-gray-800 placeholder-gray-400"
             />
-          </svg>
-          {t.users}
+            <button className="px-7 bg-gradient-to-r from-[#34C759] to-[#00A855] hover:from-[#00A855] hover:to-[#34C759] transition-all duration-300 flex items-center justify-center group">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5 text-white transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </button>
+          </div>
+          <p className="text-xs text-gray-500 mt-3">
+            By continuing, you agree to our Terms & Privacy Policy
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5 text-[#FFD700]"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.14 3.507a1 1 0 00.95.69h3.688c.969 0 1.371 1.24.588 1.81l-2.986 2.17a1 1 0 00-.364 1.118l1.14 3.507c.3.921-.755 1.688-1.54 1.118l-2.986-2.17a1 1 0 00-1.176 0l-2.986 2.17c-.784.57-1.838-.197-1.539-1.118l1.14-3.507a1 1 0 00-.364-1.118L2.68 8.934c-.783-.57-.38-1.81.588-1.81h3.688a1 1 0 00.95-.69l1.14-3.507z" />
-          </svg>
-          {t.rating}
+        {/* Info Badges - Minimalist inline */}
+        <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-9 h-9 bg-[#34C759]/10 rounded-full">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 text-[#34C759]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+            </div>
+            <span className="font-medium text-gray-700">{t.users}</span>
+          </div>
+
+          <div className="w-px h-6 bg-gray-200"></div>
+
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-9 h-9 bg-amber-50 rounded-full">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 text-amber-500"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.14 3.507a1 1 0 00.95.69h3.688c.969 0 1.371 1.24.588 1.81l-2.986 2.17a1 1 0 00-.364 1.118l1.14 3.507c.3.921-.755 1.688-1.54 1.118l-2.986-2.17a1 1 0 00-1.176 0l-2.986 2.17c-.784.57-1.838-.197-1.539-1.118l1.14-3.507a1 1 0 00-.364-1.118L2.68 8.934c-.783-.57-.38-1.81.588-1.81h3.688a1 1 0 00.95-.69l1.14-3.507z" />
+              </svg>
+            </div>
+            <span className="font-medium text-gray-700">{t.rating}</span>
+          </div>
         </div>
       </div>
     </section>
