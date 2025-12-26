@@ -10,7 +10,7 @@ export default function LearnStockMarket({ selectedLang }) {
       description:
         "This comprehensive course is designed to help you manage, grow, and protect your money — covering everything from budgeting and savings to investing, insurance, retirement planning, and avoiding financial scams. It is a structured, practical program aligned with SEBI’s Financial Education framework, created specifically for everyday investors.",
       button: "Enroll Now",
-      href: "/stock-market",
+      // href: "/stock-market",
     },
 
     Hindi: {
@@ -19,7 +19,7 @@ export default function LearnStockMarket({ selectedLang }) {
       description:
         "यह व्यापक कोर्स आपको अपने पैसे को सही तरीके से प्रबंधित करने, बढ़ाने और सुरक्षित रखने में मदद करता है। इसमें बजट बनाना, बचत, निवेश, बीमा, रिटायरमेंट योजना और वित्तीय धोखाधड़ी से बचाव जैसे विषय शामिल हैं। यह कोर्स SEBI के वित्तीय शिक्षा ढांचे के अनुसार बनाया गया है और आम निवेशकों के लिए व्यावहारिक रूप से डिजाइन किया गया है।",
       button: "नामांकन करें",
-      href: "/stock-market",
+      // href: "/stock-market",
     },
 
     Marathi: {
@@ -28,7 +28,7 @@ export default function LearnStockMarket({ selectedLang }) {
       description:
         "हा सर्वसमावेशक कोर्स तुम्हाला तुमचे पैसे योग्य पद्धतीने व्यवस्थापित करणे, वाढवणे आणि सुरक्षित ठेवणे शिकवतो. यात बजेटिंग, बचत, गुंतवणूक, विमा, निवृत्ती नियोजन आणि आर्थिक फसवणुकीपासून संरक्षण यांचा समावेश आहे. हा कोर्स SEBI च्या आर्थिक शिक्षण चौकटीशी सुसंगत असून सामान्य गुंतवणूकदारांसाठी व्यावहारिक पद्धतीने तयार करण्यात आला आहे.",
       button: "नोंदणी करा",
-      href: "/stock-market",
+      //
     },
 
   };
