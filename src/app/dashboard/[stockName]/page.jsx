@@ -1,5 +1,6 @@
 // app/dashboard/stocks/[stockName]/page.js
 "use client";
+export const dynamic = "force-dynamic";
 
 import { useParams } from "next/navigation";
 import { useState } from "react";
