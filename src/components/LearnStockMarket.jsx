@@ -6,28 +6,31 @@ export default function LearnStockMarket({ selectedLang }) {
   const translations = {
     English: {
       preTitle: "Learn & Grow",
-      title: <>Learn About the <span className="text-[#00C16A]">Stock Market</span></>,
+      title: <>Learn About the <span className="text-[#00C16A]">Personal Finance & Investing</span></>,
       description:
-        "The Stock Market is where companies raise capital and investors buy and sell shares. Stocks represent ownership in a company and can help you grow your wealth over time.",
-      button: "Know More",
+        "This comprehensive course is designed to help you manage, grow, and protect your money — covering everything from budgeting and savings to investing, insurance, retirement planning, and avoiding financial scams. It is a structured, practical program aligned with SEBI’s Financial Education framework, created specifically for everyday investors.",
+      button: "Enroll Now",
       href: "/stock-market",
     },
+
     Hindi: {
-      preTitle: "सीखें और बढ़ें",
-      title: <>स्टॉक मार्केट के बारे में <span className="text-[#00C16A]">जानें</span></>,
+      preTitle: "सीखें और आगे बढ़ें",
+      title: <>सीखें <span className="text-[#00C16A]">पर्सनल फाइनेंस और निवेश</span></>,
       description:
-        "स्टॉक मार्केट वह जगह है जहाँ कंपनियाँ पूंजी जुटाती हैं और निवेशक शेयर खरीदते और बेचते हैं। स्टॉक्स कंपनी में हिस्सेदारी का प्रतिनिधित्व करते हैं और समय के साथ आपकी संपत्ति बढ़ा सकते हैं।",
-      button: "अधिक जानें",
+        "यह व्यापक कोर्स आपको अपने पैसे को सही तरीके से प्रबंधित करने, बढ़ाने और सुरक्षित रखने में मदद करता है। इसमें बजट बनाना, बचत, निवेश, बीमा, रिटायरमेंट योजना और वित्तीय धोखाधड़ी से बचाव जैसे विषय शामिल हैं। यह कोर्स SEBI के वित्तीय शिक्षा ढांचे के अनुसार बनाया गया है और आम निवेशकों के लिए व्यावहारिक रूप से डिजाइन किया गया है।",
+      button: "नामांकन करें",
       href: "/stock-market",
     },
+
     Marathi: {
-      preTitle: "शिका आणि वाढा",
-      title: <>स्टॉक मार्केटबद्दल <span className="text-[#00C16A]">शिका</span></>,
+      preTitle: "शिका आणि पुढे वाढा",
+      title: <>शिका <span className="text-[#00C16A]">वैयक्तिक अर्थकारण आणि गुंतवणूक</span></>,
       description:
-        "स्टॉक मार्केट ही अशी जागा आहे जिथे कंपन्या भांडवल उभारतात आणि गुंतवणूकदार शेअर्स विकत घेतात आणि विकतात. शेअर्स कंपनीत मालकी दर्शवतात आणि वेळोवेळी आपली संपत्ती वाढवू शकतात.",
-      button: "अधिक जाणून घ्या",
+        "हा सर्वसमावेशक कोर्स तुम्हाला तुमचे पैसे योग्य पद्धतीने व्यवस्थापित करणे, वाढवणे आणि सुरक्षित ठेवणे शिकवतो. यात बजेटिंग, बचत, गुंतवणूक, विमा, निवृत्ती नियोजन आणि आर्थिक फसवणुकीपासून संरक्षण यांचा समावेश आहे. हा कोर्स SEBI च्या आर्थिक शिक्षण चौकटीशी सुसंगत असून सामान्य गुंतवणूकदारांसाठी व्यावहारिक पद्धतीने तयार करण्यात आला आहे.",
+      button: "नोंदणी करा",
       href: "/stock-market",
     },
+
   };
 
   const t = translations[selectedLang] || translations.English;

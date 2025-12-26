@@ -95,6 +95,7 @@ export default function Home() {
       </div>
       <HeroSection selectedLang={selectedLang} />
       <TransactionCharges selectedLang={selectedLang} />
+      <LearnStockMarket selectedLang={selectedLang} />
       {/* Dashboard Preview */}
       <div className="mt-16 relative w-full flex justify-center">
         <Image
@@ -111,7 +112,6 @@ export default function Home() {
       <Features selectedLang={selectedLang} />
       <TradingToolsCalculators selectedLang={selectedLang} />
       <ReferralProgram selectedLang={selectedLang} />
-      <LearnStockMarket selectedLang={selectedLang} />
       <LatestNews selectedLang={selectedLang} />
       <WhyTradeX selectedLang={selectedLang} />
       <FaqSection selectedLang={selectedLang} />

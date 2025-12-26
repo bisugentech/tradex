@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export', // ✅ This creates the 'out' folder (dist)
   images: {
-    domains: ["images.unsplash.com"], // ✅ Allow Unsplash images
+    unoptimized: true, // ✅ Required for static export
+    domains: ["images.unsplash.com"], 
   },
 };
 
